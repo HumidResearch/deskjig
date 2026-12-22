@@ -82,7 +82,7 @@ jobs:
       # warm — the whole point of caching.
       - name: Restore SwiftPM checkouts cache
         id: cache_spm
-        uses: WarpBuilds/cache/restore@dad44e2487e9dc889ad6e6bd198e77bb2d828eee # v2.0.0
+        uses: WarpBuilds/cache/restore@3f75e977ff4d11f4769f77a845103ac838fc6709 # v2.1.0
         with:
           path: build/SourcePackages
           key: ${{ runner.os }}-spm-${{ steps.xcode_version.outputs.version }}-${{ hashFiles('DeskJig.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
@@ -111,7 +111,7 @@ jobs:
       # version because CAS contents are toolchain-specific.
       - name: Restore Xcode compilation cache
         id: cache_cas
-        uses: WarpBuilds/cache/restore@dad44e2487e9dc889ad6e6bd198e77bb2d828eee # v2.0.0
+        uses: WarpBuilds/cache/restore@3f75e977ff4d11f4769f77a845103ac838fc6709 # v2.1.0
         with:
           path: build/DerivedData/CompilationCache.noindex
           key: ${{ runner.os }}-xcode-cas-v1-${{ steps.xcode_version.outputs.version }}-${{ github.run_id }}
@@ -257,7 +257,7 @@ jobs:
       # skips the download; fail-on-cache-miss turns a vanished save red.
       - name: Verify saved cache entries exist
         if: always() && steps.cache_spm.outputs.cache-hit != 'true' && steps.cache_content.outputs.spm == 'true' && steps.cache_spm.outputs.cache-primary-key != ''
-        uses: WarpBuilds/cache/restore@dad44e2487e9dc889ad6e6bd198e77bb2d828eee # v2.0.0
+        uses: WarpBuilds/cache/restore@3f75e977ff4d11f4769f77a845103ac838fc6709 # v2.1.0
         with:
           path: build/SourcePackages
           key: ${{ steps.cache_spm.outputs.cache-primary-key }}
@@ -266,7 +266,7 @@ jobs:
 
       - name: Verify saved compilation cache entry exists
         if: always() && steps.cache_content.outputs.cas == 'true' && steps.cache_cas.outputs.cache-primary-key != ''
-        uses: WarpBuilds/cache/restore@dad44e2487e9dc889ad6e6bd198e77bb2d828eee # v2.0.0
+        uses: WarpBuilds/cache/restore@3f75e977ff4d11f4769f77a845103ac838fc6709 # v2.1.0
         with:
           path: build/DerivedData/CompilationCache.noindex
           key: ${{ steps.cache_cas.outputs.cache-primary-key }}
